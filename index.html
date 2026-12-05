@@ -8,15 +8,15 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', '"Noto Sans KR"', 'sans-serif'],
-            kr: ['"Noto Sans KR"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', '"Noto Sans KR"', '"Noto Sans JP"', 'sans-serif'],
+            local: ['"Noto Sans KR"', '"Noto Sans JP"', '"Noto Sans TC"', 'sans-serif'],
           },
           colors: {
             paper: '#FAF7F2',
@@ -65,9 +65,9 @@
   <header class="glass-nav sticky top-0 z-30 border-b border-stone-200/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#top" onclick="resetAllFilters()" class="flex items-center gap-2.5 group">
-<img 
-          src="https://github.com/ald1a1mem.png" 
-          alt="ALD1 朝聖地" 
+        <img
+          src="https://github.com/ald1a1mem.png"
+          alt="ALD1 朝聖地"
           class="w-9 h-9 rounded-xl object-cover border border-stone-200 shadow-sm group-hover:scale-105 transition-transform"
         />
         <div class="flex items-baseline gap-2">
@@ -113,7 +113,7 @@
             此網站為記錄成員們去過的地方 · 非即時更新
             <span class="hidden sm:inline text-stone-300 mx-1">|</span>
             <span class="block sm:inline text-amber-800 font-medium mt-1 sm:mt-0">
-              點擊卡片愛心印章即可記錄你的個人踩點進度
+              點擊卡片愛心印章即可記錄你的個人踩點進度 ✨
             </span>
           </p>
         </div>
@@ -122,15 +122,15 @@
         <div class="bg-paper rounded-2xl p-4 sm:p-5 border border-stone-200/80 min-w-full sm:min-w-[310px] lg:w-[340px] space-y-3">
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="bg-white rounded-xl py-2 px-2 border border-stone-200/60">
-              <div id="statTotal" class="text-xl font-extrabold text-ink">11</div>
+              <div id="statTotal" class="text-xl font-extrabold text-ink">0</div>
               <div class="text-[11px] text-muted font-medium">總計地點</div>
             </div>
             <div class="bg-white rounded-xl py-2 px-2 border border-stone-200/60">
-              <div id="statFilming" class="text-xl font-extrabold text-indigo-600">4</div>
+              <div id="statFilming" class="text-xl font-extrabold text-indigo-600">0</div>
               <div class="text-[11px] text-muted font-medium">拍攝地</div>
             </div>
             <div class="bg-white rounded-xl py-2 px-2 border border-stone-200/60">
-              <div id="statFood" class="text-xl font-extrabold text-amber-600">7</div>
+              <div id="statFood" class="text-xl font-extrabold text-amber-600">0</div>
               <div class="text-[11px] text-muted font-medium">餐廳美食</div>
             </div>
           </div>
@@ -141,7 +141,7 @@
                 <i class="fa-solid fa-passport text-rose-500"></i>
                 我的朝聖進度
               </span>
-              <span id="progressText" class="text-rose-600">0 / 11 (0%)</span>
+              <span id="progressText" class="text-rose-600">0 / 0 (0%)</span>
             </div>
             <div class="w-full h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
               <div id="progressBar" class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -162,7 +162,7 @@
             id="searchInput"
             type="text"
             oninput="handleSearch(this.value)"
-            placeholder="搜尋店名、韓文、聖水、弘大、海帶湯、牛骨湯、EP.19..."
+            placeholder="搜尋店名、原文、國家、聖水、弘大、俊抒、EP.19..."
             class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-paper border border-stone-200 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-400/70 focus:border-amber-400 transition-all"
           />
           <button
@@ -177,24 +177,24 @@
 
         <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0">
           <button data-cat="全部" onclick="setCategory('全部')" class="cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-ink text-white shadow-sm">
-            全部地點 <span id="countAll" class="ml-1 opacity-75 text-xs">11</span>
+            全部地點 <span id="countAll" class="ml-1 opacity-75 text-xs">0</span>
           </button>
           <button data-cat="拍攝地" onclick="setCategory('拍攝地')" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-paper text-muted hover:text-ink hover:bg-stone-200/70">
-            <i class="fa-solid fa-clapperboard mr-1 text-indigo-500"></i>拍攝地 <span id="countFilming" class="ml-1 opacity-75 text-xs">4</span>
+            <i class="fa-solid fa-clapperboard mr-1 text-indigo-500"></i>拍攝地 <span id="countFilming" class="ml-1 opacity-75 text-xs">0</span>
           </button>
           <button data-cat="餐廳" onclick="setCategory('餐廳')" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-paper text-muted hover:text-ink hover:bg-stone-200/70">
-            <i class="fa-solid fa-utensils mr-1 text-amber-600"></i>餐廳 <span id="countFood" class="ml-1 opacity-75 text-xs">7</span>
+            <i class="fa-solid fa-utensils mr-1 text-amber-600"></i>餐廳 <span id="countFood" class="ml-1 opacity-75 text-xs">0</span>
           </button>
         </div>
       </div>
 
-      <!-- 成員 / 標籤篩選列 -->
+      <!-- 國家篩選列（會自動依照資料中的 country 欄位新增國家按鈕） -->
       <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-stone-100">
         <span class="text-xs font-semibold text-muted flex items-center gap-1 mr-1">
-          <i class="fa-solid fa-tag text-amber-600"></i>
-          篩選：
+          <i class="fa-solid fa-earth-asia text-amber-600"></i>
+          國家：
         </span>
-        <div id="memberFilters" class="flex flex-wrap items-center gap-1.5"></div>
+        <div id="countryFilters" class="flex flex-wrap items-center gap-1.5"></div>
 
         <button
           id="resetFiltersBtn"
@@ -210,7 +210,7 @@
   <!-- 地點卡片列表 -->
   <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 pb-16 flex-1">
     <div class="flex items-center justify-between mb-4">
-      <p id="resultSummary" class="text-sm text-muted font-medium">顯示全部 11 個朝聖地點</p>
+      <p id="resultSummary" class="text-sm text-muted font-medium">顯示全部朝聖地點</p>
     </div>
 
     <div id="placesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -221,7 +221,7 @@
         <i class="fa-solid fa-map-location-dot"></i>
       </div>
       <h3 class="text-lg font-bold text-ink mb-1">找不到符合條件的朝聖地點</h3>
-      <p class="text-sm text-muted mb-5">試試看清除關鍵字，或切換其他分類／成員標籤吧！</p>
+      <p class="text-sm text-muted mb-5">試試看清除關鍵字，或切換其他分類／國家標籤吧！</p>
       <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-stone-800 transition-colors cursor-pointer">
         顯示全部地點
       </button>
@@ -255,14 +255,14 @@
         </a>
         <span class="text-stone-300">|</span>
         <span>
-          Site by 
+          Site by
           <a href="https://www.threads.com/@ald1.a1mem" target="_blank" rel="noopener noreferrer" class="font-semibold text-ink hover:text-amber-700 underline decoration-amber-400/60 underline-offset-4">
             @ald1.a1mem
           </a>
         </span>
       </div>
       <div class="text-xs text-stone-400">
-        請留意店家營業時間與公休日資訊
+        朝聖前請留意店家營業時間與公休日資訊
       </div>
     </div>
   </footer>
@@ -276,19 +276,18 @@
   </div>
 
   <script>
-    // 指定的 8 個篩選標籤順序
-    const FILTER_TAGS = ["全部", "俊抒", "ARNO", "LEO", "虔佑", "相沅", "鑫隆", "安信", "相炫"];
-
-    // 朝聖地點資料（預設自動對應 ./${id}.png，若未上傳該圖檔則自動顯示漸層底圖＋圖示）
+    // 朝聖地點資料
+    // · country：填入國家名稱（例如 "韓國"、"日本"、"台灣"），篩選列會自動產生該國家的按鈕
+    // · naverUrl：韓國地點可填 Naver 地圖連結；非韓國地點請留空 ""，卡片就會自動只顯示 Google 地圖
     const PLACES_DATA = [
       {
         id: 1,
         image: "1.jpg",
+        country: "韓國",
         zhName: "啄木鳥青少年修煉院",
         koName: "딱따구리 청소년수련원",
         category: "拍攝地",
-        region: "京畿道 · 楊州市",
-        members: [],
+        region: "韓國 · 京畿道楊州市",
         source: "ONE DREAM FOREVER EP.19、20",
         zhAddress: "京畿道 楊州市 光積面 賢石路 313-44",
         koAddress: "경기 양주시 광적면 현석로 313-44",
@@ -303,11 +302,11 @@
       {
         id: 2,
         image: "2.jpg",
+        country: "韓國",
         zhName: "Standard Bread 聖水店",
         koName: "스탠다드브레드 성수",
         category: "餐廳",
-        region: "首爾 · 聖水",
-        members: ["俊抒"],
+        region: "韓國 · 首爾聖水",
         source: "260916 俊抒 PC JP 日記",
         zhAddress: "首爾市城東區聖水二路18街37號1樓",
         koAddress: "서울 성동구 성수이로18길 37 1층",
@@ -322,11 +321,11 @@
       {
         id: 3,
         image: "3.jpg",
+        country: "韓國",
         zhName: "陸會正宗鮭",
         koName: "육회바른연어",
         category: "餐廳",
-        region: "首爾 · 分店資訊待補",
-        members: ["俊抒"],
+        region: "韓國 · 分店資訊待補",
         source: "260917 俊抒 PC",
         zhAddress: "無詳細地址資訊",
         koAddress: "",
@@ -341,11 +340,11 @@
       {
         id: 4,
         image: "4.jpg",
+        country: "韓國",
         zhName: "石島海帶湯 弘大直營店",
         koName: "돌섬미역국 홍대직영점",
         category: "餐廳",
-        region: "首爾 · 弘大",
-        members: ["相沅"],
+        region: "韓國 · 首爾弘大",
         source: "260917 相沅 PC",
         zhAddress: "首爾特別市麻浦區臥牛山路21街 12-6 1樓",
         koAddress: "서울특별시 마포구 와우산로21길 12-6 1층",
@@ -360,11 +359,11 @@
       {
         id: 5,
         image: "5.jpg",
+        country: "韓國",
         zhName: "李如牛骨湯 總店",
         koName: "이여곰탕 본점",
         category: "餐廳",
-        region: "首爾 · 瑞草",
-        members: ["LEO"],
+        region: "韓國 · 首爾瑞草",
         source: "260917 LEO PC",
         zhAddress: "首爾特別市 瑞草區 瑞草大路46路 19-15",
         koAddress: "서울 서초구 서초대로46길 19-15",
@@ -379,11 +378,11 @@
       {
         id: 6,
         image: "6.jpg",
+        country: "韓國",
         zhName: "Sandwiches & Go",
         koName: "샌드위치 앤 고",
         category: "餐廳",
-        region: "首爾 · 新村／延世",
-        members: ["俊抒"],
+        region: "韓國 · 首爾新村／延世",
         source: "260917 俊抒 PC",
         zhAddress: "首爾特別市 西大門區 延世路2街 89 2樓局部",
         koAddress: "서울특별시 서대문구 연세로2길 89 2층 일부",
@@ -398,11 +397,11 @@
       {
         id: 7,
         image: "7.jpg",
+        country: "韓國",
         zhName: "白風車製菓店",
         koName: "하얀풍차제과점",
         category: "餐廳",
-        region: "京畿道 · 水原靈通",
-        members: ["相炫"],
+        region: "韓國 · 京畿道水原靈通",
         source: "260909 相炫 PC",
         zhAddress: "京畿道 水原市 靈通區 靈通路 195 黃金廣場 1樓",
         koAddress: "경기 수원시 영통구 영통로 195 골든스퀘어 1층",
@@ -417,11 +416,11 @@
       {
         id: 8,
         image: "8.jpg",
+        country: "韓國",
         zhName: "蔚山療癒民宿",
         koName: "울산 힐링펜션",
         category: "拍攝地",
-        region: "蔚山 · 東區朱田",
-        members: [],
+        region: "韓國 · 蔚山東區朱田",
         source: "Untitled_27",
         zhAddress: "蔚山廣域市 東區 朱田海岸길 212",
         koAddress: "울산 동구 주전해안길 212",
@@ -436,11 +435,11 @@
       {
         id: 9,
         image: "9.jpg",
+        country: "韓國",
         zhName: "旺山海水浴場",
         koName: "왕산해수욕장",
         category: "拍攝地",
-        region: "仁川 · 中區乙旺洞",
-        members: [],
+        region: "韓國 · 仁川中區乙旺洞",
         source: "ONE DREAM FOREVER EP.23",
         zhAddress: "仁川廣域市 中區 乙旺洞 旺山海水浴場",
         koAddress: "인천 중구 을왕동 왕산해수욕장",
@@ -455,11 +454,11 @@
       {
         id: 10,
         image: "10.jpg",
+        country: "韓國",
         zhName: "Jayden 29 民宿",
         koName: "제이든29펜션",
         category: "拍攝地",
-        region: "仁川 · 中區龍游",
-        members: [],
+        region: "韓國 · 仁川中區龍游",
         source: "ONE DREAM FOREVER EP.24",
         zhAddress: "仁川廣域市 中區 龍游西路302번길 18 Jayden 29 民宿",
         koAddress: "인천 중구 용유서로302번길 18 제이든29 펜션",
@@ -474,11 +473,11 @@
       {
         id: 11,
         image: "11.jpg",
+        country: "韓國",
         zhName: "Nabeya / 鍋屋",
         koName: "나베야",
         category: "餐廳",
-        region: "連鎖店",
-        members: ["LEO"],
+        region: "韓國 · 連鎖店",
         source: "260910 LEO PC",
         zhAddress: "無詳細地址資訊",
         koAddress: "",
@@ -493,15 +492,15 @@
       {
         id: 12,
         image: "12.jpg",
+        country: "韓國",
         zhName: "上海麻辣串 弘大店",
         koName: "상하이마라꼬치 홍대점",
         category: "餐廳",
-        region: "首爾 · 弘大",
-        members: ["LEO", "相沅"],
+        region: "韓國 · 首爾弘大",
         source: "261127 LEO PC",
         zhAddress: "首爾特別市 麻浦區 弘益路 10 101棟 140號",
         koAddress: "서울 마포구 홍익로 10 101동 140호",
-        note: "相沅的宵夜",
+        note: "宵夜（相沅的宵夜）",
         icon: "fa-fire-burner",
         gradient: "from-red-500/20 via-orange-300/15 to-amber-200/25",
         accentColor: "text-red-900",
@@ -512,15 +511,15 @@
       {
         id: 13,
         image: "13.jpg",
+        country: "韓國",
         zhName: "Weekly Bagel 弘大店",
         koName: "위클리베이글 홍대점",
         category: "餐廳",
-        region: "首爾 · 弘大",
-        members: ["俊抒"],
+        region: "韓國 · 首爾弘大",
         source: "261125 俊抒 PC",
         zhAddress: "首爾特別市 麻浦區 弘益路 10 101棟 地下1樓 B111號",
         koAddress: "서울 마포구 홍익로 10 101동 지층 B111호",
-        note: "生鮭魚貝果三明治 全麥貝果",
+        note: "生鮭魚貝果三明治（全麥貝果）",
         icon: "fa-bread-slice",
         gradient: "from-amber-500/20 via-orange-300/15 to-yellow-200/25",
         accentColor: "text-amber-800",
@@ -528,7 +527,215 @@
         naverUrl: "https://map.naver.com/p/search/서울%20마포구%20홍익로%2010",
         googleUrl: "https://www.google.com/maps/search/?api=1&query=서울+마포구+홍익로+10"
       },
-
+      {
+        id: 14,
+        image: "14.jpg",
+        country: "台灣",
+        zhName: "鴻億釣具",
+        koName: "",
+        category: "其他",
+        region: "台灣 · 高雄旗津",
+        source: "261205 ALD1 LEO Twitter",
+        zhAddress: "高雄市旗津區海岸路12號",
+        koAddress: "",
+        note: "",
+        icon: "fa-camera",
+        gradient: "from-sky-500/20 via-cyan-300/15 to-amber-200/25",
+        accentColor: "text-sky-900",
+        badgeBg: "bg-sky-100/90 text-sky-900 border-sky-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=高雄市旗津區海岸路12號"
+      },
+      {
+        id: 15,
+        image: "15.jpg",
+        country: "台灣",
+        zhName: "大碗公冰·甜品 旗津直營店",
+        koName: "",
+        category: "餐廳",
+        region: "台灣 · 高雄旗津",
+        source: "261205 ALD1 LEO Twitter",
+        zhAddress: "高雄市旗津區廟前路78號",
+        koAddress: "",
+        note: "芒果綿綿冰",
+        icon: "fa-ice-cream",
+        gradient: "from-amber-500/20 via-yellow-300/15 to-orange-200/25",
+        accentColor: "text-amber-800",
+        badgeBg: "bg-amber-100/90 text-amber-900 border-amber-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=大碗公冰+甜品+旗津直營店+高雄市旗津區廟前路78號"
+      },
+      {
+        id: 16,
+        image: "16.jpg",
+        country: "印尼",
+        zhName: "Châteraisé Central Park Mall 店",
+        koName: "Châteraisé",
+        category: "餐廳",
+        region: "印尼 · 雅加達",
+        source: "261203 ALD1 鑫隆 Twitter、261202 LEO PC",
+        zhAddress: "印尼 西雅加達 Central Park Mall 地下一樓 L-119 & L-120 櫃位",
+        koAddress: "Central Park Mall, Lower Ground Unit L-119 & L-120, Jl. Let. Jend. S. Parman I No.Kav.28, Jakarta Barat",
+        note: "馬斯卡彭烤起司蛋糕、抹茶生乳捲切片",
+        icon: "fa-cake-candles",
+        gradient: "from-emerald-500/20 via-amber-200/20 to-rose-200/25",
+        accentColor: "text-emerald-900",
+        badgeBg: "bg-emerald-100/90 text-emerald-900 border-emerald-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=Chateraise+Central+Park+Mall+Jakarta"
+      },
+      {
+        id: 17,
+        image: "17.jpg",
+        country: "日本",
+        zhName: "府中競馬正門前站",
+        koName: "府中競馬正門前駅",
+        category: "拍攝地",
+        region: "日本 · 東京都府中市",
+        source: "261203 青春同盟 Hint3",
+        zhAddress: "東京都府中市八幡町1丁目",
+        koAddress: "東京都府中市八幡町１丁目",
+        note: "",
+        icon: "fa-train",
+        gradient: "from-rose-500/20 via-pink-300/15 to-amber-200/25",
+        accentColor: "text-rose-900",
+        badgeBg: "bg-rose-100/90 text-rose-900 border-rose-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=府中競馬正門前駅+東京都府中市八幡町1丁目"
+      },
+      {
+        id: 18,
+        image: "18.jpg",
+        country: "中國",
+        zhName: "潮牛郎·海鮮牛肉火鍋（國際會展中心店）",
+        koName: "",
+        category: "餐廳",
+        region: "中國 · 深圳寶安",
+        source: "261125 Untitled_41 Fansign Event SHENZHEN",
+        zhAddress: "廣東省深圳市寶安區福海街道展城社區橋和路315號德金花園F棟首層",
+        koAddress: "",
+        note: "ARNO & 安信",
+        icon: "fa-fire-burner",
+        gradient: "from-red-500/20 via-orange-300/15 to-amber-200/25",
+        accentColor: "text-red-900",
+        badgeBg: "bg-red-100/90 text-red-900 border-red-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=潮牛郎+海鲜牛肉火锅+深圳市宝安区福海街道桥和路315号"
+      },
+      {
+        id: 19,
+        image: "19.jpg",
+        country: "新加坡",
+        zhName: "LAVO 海岸義式餐廳與空中酒吧",
+        koName: "LAVO Coastal Italian Restaurant & Rooftop Bar",
+        category: "餐廳",
+        region: "新加坡 · 濱海灣",
+        source: "261125 Untitled_41 ",
+        zhAddress: "新加坡 018956 Bayfront Avenue 10號 濱海灣金沙酒店 第1座 57樓",
+        koAddress: "10 Bayfront Avenue, Marina Bay Sands, Hotel, Level 57 Tower 1, Singapore 018956",
+        note: "相沅｜The LAVO Meatball、黑松露薯條",
+        icon: "fa-utensils",
+        gradient: "from-amber-500/20 via-rose-300/15 to-sky-200/25",
+        accentColor: "text-amber-900",
+        badgeBg: "bg-amber-100/90 text-amber-900 border-amber-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=LAVO+Coastal+Italian+Restaurant+Rooftop+Bar+Marina+Bay+Sands+Singapore"
+      },
+      {
+        id: 20,
+        image: "20.jpg",
+        country: "新加坡",
+        zhName: "新加坡國家美術館",
+        koName: "내셔널 갤러리 싱가포르",
+        category: "拍攝地",
+        region: "新加坡 · 市政區",
+        source: "261125 Untitled_41",
+        zhAddress: "新加坡 178957 St Andrew's Road 1號",
+        koAddress: "1 St Andrew's Road, Singapore 178957",
+        note: "新加坡博物館",
+        icon: "fa-landmark",
+        gradient: "from-amber-500/20 via-stone-300/15 to-sky-200/25",
+        accentColor: "text-amber-900",
+        badgeBg: "bg-amber-100/90 text-amber-900 border-amber-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=National+Gallery+Singapore+1+St+Andrew's+Road"
+      },
+      {
+        id: 21,
+        image: "21.jpg",
+        country: "日本",
+        zhName: "大阪府立臨海運動中心",
+        koName: "大阪府立臨海スポーツセンター",
+        category: "拍攝地",
+        region: "日本 · 大阪府高石市",
+        source: "261122 ALD1 IG writemyeyes at MAMA",
+        zhAddress: "大阪府高石市高師濱丁6-1",
+        koAddress: "大阪府高石市高師浜丁6-1",
+        note: "安信分享",
+        icon: "fa-volleyball",
+        gradient: "from-rose-500/20 via-pink-300/15 to-amber-200/25",
+        accentColor: "text-rose-900",
+        badgeBg: "bg-rose-100/90 text-rose-900 border-rose-200",
+        naverUrl: "",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=大阪府立臨海スポーツセンター+大阪府高石市高師浜丁6-1"
+      },
+      {
+        id: 22,
+        image: "22.jpg",
+        country: "韓國",
+        zhName: "Tim Hortons 上岩 DMC 店",
+        koName: "팀홀튼 상암DMC",
+        category: "餐廳",
+        region: "韓國 · 首爾上岩",
+        source: "261122 Talk to me Music Show behind",
+        zhAddress: "首爾特別市 麻浦區 城岩路 267 MBC 上岩大樓 1樓",
+        koAddress: "서울 마포구 성암로 267 MBC 상암사옥 1층",
+        note: "LEO 喝的咖啡",
+        icon: "fa-mug-hot",
+        gradient: "from-amber-500/20 via-orange-300/15 to-yellow-200/25",
+        accentColor: "text-amber-800",
+        badgeBg: "bg-amber-100/90 text-amber-900 border-amber-200",
+        naverUrl: "https://map.naver.com/p/search/서울%20마포구%20성암로%20267",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=서울+마포구+성암로+267"
+      },
+      {
+        id: 23,
+        image: "23.jpg",
+        country: "韓國",
+        zhName: "百億咖啡 上岩店",
+        koName: "백억커피 상암점",
+        category: "餐廳",
+        region: "韓國 · 首爾上岩",
+        source: "261122 Talk to me Music Show behind (相沅)",
+        zhAddress: "首爾特別市 麻浦區 梅峰山路2街 1 1樓",
+        koAddress: "서울 마포구 매봉산로2길 1 1층",
+        note: "相沅咖啡",
+        icon: "fa-mug-saucer",
+        gradient: "from-stone-500/20 via-amber-200/20 to-orange-100/30",
+        accentColor: "text-stone-800",
+        badgeBg: "bg-stone-200/80 text-stone-900 border-stone-300",
+        naverUrl: "https://map.naver.com/p/search/서울%20마포구%20매봉산로2길%201",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=서울+마포구+매봉산로2길+1"
+      },
+      {
+        id: 24,
+        image: "24.jpg",
+        country: "韓國",
+        zhName: "仁川 泰成水產",
+        koName: "인천 태성수산",
+        category: "餐廳",
+        region: "韓國 · 仁川",
+        source: "261117 俊抒生日直播",
+        zhAddress: "無詳細地址資訊",
+        koAddress: "",
+        note: "挪威生鮭魚生魚片蛋糕（純生魚片400g 2～3人份）",
+        icon: "fa-fish",
+        gradient: "from-rose-500/20 via-orange-300/15 to-amber-200/25",
+        accentColor: "text-rose-800",
+        badgeBg: "bg-rose-100/90 text-rose-900 border-rose-200",
+        naverUrl: "https://naver.me/x52zwMOV",
+        googleUrl: "https://www.google.com/maps/search/?api=1&query=인천+태성수산"
+      },
     ];
 
     const STORAGE_KEY = "ald1_place_visited_ids_v1";
@@ -537,7 +744,7 @@
     let state = {
       search: "",
       category: "全部",
-      tag: "全部",
+      country: "全部",
       visitedOnly: false
     };
 
@@ -590,9 +797,9 @@
       renderPlaces();
     }
 
-    function setTag(tag) {
-      state.tag = tag;
-      renderTagFilters();
+    function setCountry(country) {
+      state.country = country;
+      renderCountryFilters();
       renderPlaces();
     }
 
@@ -610,7 +817,7 @@
     }
 
     function resetAllFilters() {
-      state = { search: "", category: "全部", tag: "全部", visitedOnly: false };
+      state = { search: "", category: "全部", country: "全部", visitedOnly: false };
       document.getElementById("searchInput").value = "";
       document.getElementById("clearSearchBtn").classList.add("hidden");
 
@@ -620,45 +827,47 @@
       btn.querySelector("#visitedBadgeCount").className = "px-1.5 py-0.2 rounded-full bg-rose-100 text-rose-700 text-xs font-bold";
 
       setCategory("全部");
-      renderTagFilters();
+      renderCountryFilters();
       renderPlaces();
     }
 
-    function getTagCount(tag) {
-      if (tag === "全部") return PLACES_DATA.length;
-      return PLACES_DATA.filter(p => Array.isArray(p.members) && p.members.includes(tag)).length;
+    // 自動從 PLACES_DATA 收集所有出現過的國家（保持出現順序，不重複）
+    function getAvailableCountries() {
+      const countries = ["全部"];
+      PLACES_DATA.forEach(p => {
+        const c = (p.country || "").trim();
+        if (c && !countries.includes(c)) {
+          countries.push(c);
+        }
+      });
+      return countries;
     }
 
-function renderTagFilters() {
-  const container = document.getElementById("memberFilters");
-  container.innerHTML = FILTER_TAGS.map(tag => {
-    const count = getTagCount(tag);
-    const active = state.tag === tag;
-    const isHiatus = tag === "虔佑";
-
-    let btnStyle = "";
-    if (isHiatus) {
-      // 虔佑（暫停活動）：預設為更淡的半透明淺灰風格，點選時則呈現柔和的淺琥珀色
-      btnStyle = active
-        ? "bg-amber-200/80 text-stone-700 border-amber-300/80"
-        : "bg-stone-100/50 text-stone-400 border-stone-200/50 hover:text-stone-600 hover:bg-stone-100/90";
-    } else {
-      // 其他成員：維持原本鮮明對比
-      btnStyle = active
-        ? "bg-amber-400 text-ink border-amber-500 shadow-xs"
-        : "bg-paper text-muted border-stone-200/80 hover:border-amber-300 hover:text-ink";
+    function getCountryCount(country) {
+      if (country === "全部") return PLACES_DATA.length;
+      return PLACES_DATA.filter(p => (p.country || "").trim() === country).length;
     }
 
-    return `
-      <button
-        onclick="setTag('${tag}')"
-        class="px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer border ${btnStyle}"
-      >
-        ${tag} <span class="opacity-70">(${count})</span>
-      </button>
-    `;
-  }).join("");
-}
+    function renderCountryFilters() {
+      const container = document.getElementById("countryFilters");
+      const countries = getAvailableCountries();
+      container.innerHTML = countries.map(country => {
+        const count = getCountryCount(country);
+        const active = state.country === country;
+        return `
+          <button
+            onclick="setCountry('${country.replace(/'/g, "\\'")}')"
+            class="px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
+              active
+                ? "bg-amber-400 text-ink border-amber-500 shadow-xs"
+                : "bg-paper text-muted border-stone-200/80 hover:border-amber-300 hover:text-ink"
+            }"
+          >
+            ${country} <span class="opacity-70">(${count})</span>
+          </button>
+        `;
+      }).join("");
+    }
 
     function updateStatsAndProgress() {
       const total = PLACES_DATA.length;
@@ -725,22 +934,20 @@ function renderTagFilters() {
     function getFilteredPlaces() {
       return PLACES_DATA.filter(place => {
         if (state.category !== "全部" && place.category !== state.category) return false;
-        if (state.tag !== "全部") {
-          if (!Array.isArray(place.members) || !place.members.includes(state.tag)) return false;
-        }
+        if (state.country !== "全部" && (place.country || "").trim() !== state.country) return false;
         if (state.visitedOnly && !visitedIds.has(place.id)) return false;
 
         if (state.search) {
           const q = state.search.toLowerCase();
           const haystack = [
+            place.country,
             place.zhName,
             place.koName,
             place.region,
             place.source,
             place.zhAddress,
             place.koAddress,
-            place.note,
-            ...(place.members || [])
+            place.note
           ].join(" ").toLowerCase();
           if (!haystack.includes(q)) return false;
         }
@@ -755,13 +962,13 @@ function renderTagFilters() {
       const summary = document.getElementById("resultSummary");
       const resetBtn = document.getElementById("resetFiltersBtn");
 
-      const hasActiveFilter = state.search || state.category !== "全部" || state.tag !== "全部" || state.visitedOnly;
+      const hasActiveFilter = state.search || state.category !== "全部" || state.country !== "全部" || state.visitedOnly;
       resetBtn.classList.toggle("hidden", !hasActiveFilter);
 
       const parts = [];
       if (state.visitedOnly) parts.push("已踩點");
       if (state.category !== "全部") parts.push(state.category);
-      if (state.tag !== "全部") parts.push(state.tag);
+      if (state.country !== "全部") parts.push(state.country);
       if (state.search) parts.push(`「${state.search}」`);
       summary.textContent = parts.length
         ? `篩選結果：共 ${filtered.length} 個地點（${parts.join(" · ")}）`
@@ -778,7 +985,9 @@ function renderTagFilters() {
       grid.innerHTML = filtered.map(place => {
         const isVisited = visitedIds.has(place.id);
         const isFilming = place.category === "拍攝地";
-        const hasAddress = place.koAddress && place.koAddress.trim() !== "";
+        const hasLocalAddress = place.koAddress && place.koAddress.trim() !== "";
+        const hasNaver = place.naverUrl && place.naverUrl.trim() !== "";
+        const hasGoogle = place.googleUrl && place.googleUrl.trim() !== "";
         const imgSrc = getPlaceImageSrc(place);
 
         const categoryBadge = isFilming
@@ -792,27 +1001,49 @@ function renderTagFilters() {
              </div>`
           : "";
 
-        const mapsHtml = hasAddress
-          ? `<div class="grid grid-cols-2 gap-2 pt-3 border-t border-stone-100">
-               <a href="${place.naverUrl}" target="_blank" rel="noopener noreferrer"
-                  class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-[#03C75A]/10 text-[#029e47] hover:bg-[#03C75A] hover:text-white border border-[#03C75A]/25 transition-all">
-                 <i class="fa-solid fa-location-dot"></i>
-                 <span>Naver 地圖</span>
-               </a>
-               <a href="${place.googleUrl}" target="_blank" rel="noopener noreferrer"
-                  class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-[#4285F4]/10 text-[#2563eb] hover:bg-[#4285F4] hover:text-white border border-[#4285F4]/25 transition-all">
-                 <i class="fa-solid fa-map"></i>
-                 <span>Google 地圖</span>
-               </a>
-             </div>`
-          : `<div class="pt-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-400">
-               <span><i class="fa-regular fa-compass mr-1"></i>暫無詳細座標連結</span>
-               ${place.naverUrl ? `<a href="${place.naverUrl}" target="_blank" rel="noopener noreferrer" class="text-stone-600 hover:text-ink underline">搜尋名稱</a>` : ""}
-             </div>`;
+        // 智慧地圖按鈕：同時有 Naver 與 Google 時雙欄並排；只有 Google 時單欄滿版；都沒有時顯示無連結提示
+        let mapsHtml = "";
+        if (hasNaver && hasGoogle) {
+          mapsHtml = `
+            <div class="grid grid-cols-2 gap-2 pt-3 border-t border-stone-100">
+              <a href="${place.naverUrl}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-[#03C75A]/10 text-[#029e47] hover:bg-[#03C75A] hover:text-white border border-[#03C75A]/25 transition-all">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Naver 地圖</span>
+              </a>
+              <a href="${place.googleUrl}" target="_blank" rel="noopener noreferrer"
+                 class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-[#4285F4]/10 text-[#2563eb] hover:bg-[#4285F4] hover:text-white border border-[#4285F4]/25 transition-all">
+                <i class="fa-solid fa-map"></i>
+                <span>Google 地圖</span>
+              </a>
+            </div>`;
+        } else if (hasGoogle) {
+          mapsHtml = `
+            <div class="pt-3 border-t border-stone-100">
+              <a href="${place.googleUrl}" target="_blank" rel="noopener noreferrer"
+                 class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-[#4285F4]/10 text-[#2563eb] hover:bg-[#4285F4] hover:text-white border border-[#4285F4]/25 transition-all">
+                <i class="fa-solid fa-map"></i>
+                <span>開啟 Google 地圖</span>
+              </a>
+            </div>`;
+        } else if (hasNaver) {
+          mapsHtml = `
+            <div class="pt-3 border-t border-stone-100">
+              <a href="${place.naverUrl}" target="_blank" rel="noopener noreferrer"
+                 class="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold bg-[#03C75A]/10 text-[#029e47] hover:bg-[#03C75A] hover:text-white border border-[#03C75A]/25 transition-all">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>開啟 Naver 地圖</span>
+              </a>
+            </div>`;
+        } else {
+          mapsHtml = `
+            <div class="pt-3 border-t border-stone-100 flex items-center text-xs text-stone-400">
+              <span><i class="fa-regular fa-compass mr-1"></i>暫無詳細座標連結</span>
+            </div>`;
+        }
 
         return `
           <article class="group bg-white rounded-3xl overflow-hidden border ${isVisited ? "border-rose-300 ring-2 ring-rose-500/15" : "border-stone-200/80"} shadow-card hover:shadow-cardHover transition-all duration-300 flex flex-col">
-            <!-- 卡片頂部預覽圖（若無圖片檔則自動顯示漸層＋圖示） -->
             <div class="relative h-40 overflow-hidden bg-paper">
               <img
                 src="${imgSrc}"
@@ -848,7 +1079,6 @@ function renderTagFilters() {
               </button>
             </div>
 
-            <!-- 卡片內容區 -->
             <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
               <div class="space-y-3">
                 <div class="flex items-start justify-between gap-2">
@@ -860,7 +1090,7 @@ function renderTagFilters() {
                     <h2 class="text-lg font-bold text-ink leading-snug group-hover:text-amber-900 transition-colors">
                       ${place.zhName}
                     </h2>
-                    <p class="font-kr text-xs text-muted font-medium mt-0.5">
+                    <p class="font-local text-xs text-muted font-medium mt-0.5">
                       ${place.koName}
                     </p>
                   </div>
@@ -876,16 +1106,16 @@ function renderTagFilters() {
                   <div class="flex items-start justify-between gap-2">
                     <div class="text-ink leading-relaxed">
                       <span class="font-semibold text-stone-500 mr-1">地址：</span>
-                      <span class="${hasAddress ? "text-ink" : "text-stone-400 italic"}">${place.zhAddress}</span>
+                      <span class="${place.zhAddress !== '無詳細地址資訊' ? 'text-ink' : 'text-stone-400 italic'}">${place.zhAddress}</span>
                     </div>
                   </div>
-                  ${hasAddress ? `
+                  ${hasLocalAddress ? `
                     <div class="flex items-center justify-between gap-2 bg-stone-50 px-2.5 py-1.5 rounded-lg border border-stone-200/70">
-                      <span class="font-kr text-[11px] text-stone-600 truncate" title="${place.koAddress}">${place.koAddress}</span>
+                      <span class="font-local text-[11px] text-stone-600 truncate" title="${place.koAddress}">${place.koAddress}</span>
                       <button
-                        onclick="copyText('${place.koAddress.replace(/'/g, "\\'")}', '已複製韓文地址')"
+                        onclick="copyText('${place.koAddress.replace(/'/g, "\\'")}', '已複製地址')"
                         class="shrink-0 inline-flex items-center gap-1 text-[11px] font-semibold text-amber-800 hover:text-amber-950 bg-amber-100/80 hover:bg-amber-200/80 px-2 py-0.5 rounded-md transition-colors cursor-pointer"
-                        title="複製韓文地址"
+                        title="複製地址"
                       >
                         <i class="fa-regular fa-copy"></i>
                         <span>複製</span>
@@ -904,7 +1134,7 @@ function renderTagFilters() {
       }).join("");
     }
 
-    renderTagFilters();
+    renderCountryFilters();
     updateStatsAndProgress();
     renderPlaces();
   </script>
